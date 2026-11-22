@@ -3,7 +3,13 @@ import json, os, re, sys
 
 SITE = sys.argv[1]
 BASE = "https://laurabojon.fr"
-DATE_ISO, DATE_FR = "2026-11-19", "19 novembre 2026"
+DATE_ISO = "2026-11-19"  # date des articles qui n'ont pas de clé "date"
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def date_fr(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{'1er' if d == 1 else d} {MOIS[m - 1]} {y}"
 TVA = "Prix nets : TVA non applicable, article 293 B du CGI."
 
 HEADER = """<a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -394,7 +400,150 @@ def service_page(slug, s):
 # ---------------------------------------------------------------- Articles
 
 ARTICLES = {
+    "cahier-des-charges-site-application": {
+        "date": "2026-11-22",
+        "title": "Rédiger le cahier des charges de son projet · Laura Bojon",
+        "h1": "Rédiger le cahier des charges de son site ou de son application",
+        "desc": "Objectifs, utilisateurs, fonctionnalités, priorités, contraintes : ce que doit contenir le cahier des charges d'un site ou d'une application.",
+        "lead": "Avant de demander un devis pour un site ou une application, mieux vaut mettre ses idées par écrit. Un bon cahier des charges n'a pas besoin d'être long : il doit surtout être clair. Voici ce qu'il doit contenir, et les pièges à éviter.",
+        "related": ["prix-application-mobile", "prix-site-vitrine", "prix-maintenance-site-internet"],
+        "body": """
+<h2>À quoi sert un cahier des charges ?</h2>
+<p>Le cahier des charges décrit ce que doit faire votre site ou votre application, pour qui, et dans quelles conditions. Il sert à trois choses :</p>
+<ul>
+<li><strong>Obtenir des devis comparables</strong> : chaque prestataire chiffre le même projet, et non sa propre interprétation de votre idée.</li>
+<li><strong>Éviter les malentendus</strong> : ce qui est écrit est prévu ; ce qui ne l'est pas se discute avant d'être ajouté.</li>
+<li><strong>Valider le travail</strong> : à chaque livraison, on vérifie que le résultat correspond à ce qui était décrit.</li>
+</ul>
+
+<h2>Ce qu'il doit contenir</h2>
+<ul>
+<li><strong>Le contexte et les objectifs</strong> : votre activité, le problème à résoudre et ce que vous attendez concrètement du projet (plus de demandes de devis, moins d'appels, des réservations en ligne…).</li>
+<li><strong>Les utilisateurs</strong> : qui va utiliser le site ou l'application, sur quel appareil, avec quelles habitudes. De jeunes actifs pressés et une clientèle de seniors n'appellent pas les mêmes choix.</li>
+<li><strong>Les parcours principaux</strong> : les grandes étapes qu'un utilisateur doit pouvoir suivre, par exemple « je découvre les prestations, je choisis un créneau, je reçois une confirmation ».</li>
+<li><strong>Les fonctionnalités, classées par priorité</strong> : ce qui est indispensable pour la première version, et ce qui peut attendre.</li>
+<li><strong>Les contenus</strong> : qui fournit les textes, les photos et les traductions, et pour quand.</li>
+<li><strong>Les contraintes</strong> : budget, date de lancement souhaitée, outils déjà en place (agenda, caisse, paiement), obligations légales comme le RGPD.</li>
+<li><strong>Les critères de validation</strong> : comment savoir qu'une fonctionnalité est terminée.</li>
+</ul>
+
+<h2>Décrire les fonctionnalités du point de vue de l'utilisateur</h2>
+<p>Plutôt que « un module de réservation », décrivez ce que la personne doit pouvoir faire, et pourquoi. C'est le principe des <strong>user stories</strong> :</p>
+<p><em>« En tant que cliente, je veux réserver un créneau en ligne, afin de ne pas avoir à appeler pendant les heures d'ouverture. »</em></p>
+<p>On y ajoute quelques <strong>critères d'acceptation</strong>, qui disent précisément quand la fonctionnalité est réussie : seuls les créneaux libres sont proposés, une confirmation part par e-mail, la réservation peut être annulée jusqu'à 24 heures avant.</p>
+
+<h2>Les erreurs à éviter</h2>
+<ul>
+<li><strong>Tout vouloir dès la première version</strong> : un projet plus petit sort plus vite, coûte moins cher et s'enrichit ensuite grâce aux retours de vrais utilisateurs.</li>
+<li><strong>Imposer la technique</strong> : décrivez le besoin, et laissez votre prestataire proposer les outils adaptés, en vous expliquant ses choix.</li>
+<li><strong>Rester trop vague</strong> : « un site moderne et intuitif » ne permet pas de chiffrer. « Trois pages, un formulaire de contact et une galerie de vingt photos », si.</li>
+<li><strong>Oublier l'après</strong> : hébergement, mises à jour, ajout de contenus… Pensez à qui fera vivre le projet une fois en ligne.</li>
+</ul>
+
+<h2>Comment je m'en sers</h2>
+<p>Sur mes projets, le cahier des charges est la référence commune. Pour <a href="/projets/wim/">Wim</a>, il décrit chaque fonctionnalité de la première version : il sert à planifier les sprints de trois semaines et à valider chaque livraison. Pour <a href="/projets/klotho/">Klotho</a>, mon projet personnel, je l'ai complété par un backlog de user stories, chacune avec ses critères d'acceptation.</p>
+<p>Pas besoin d'arriver avec un document parfait : quelques pages suffisent pour démarrer. Lors du premier échange, je vous pose les questions qui permettent de le compléter, puis le devis détaille chaque fonctionnalité, poste par poste.</p>
+<p>Vous avez un projet ? Découvrez l'offre de <a href="/services/application-mobile/">développement d'application mobile</a> ou celle de <a href="/services/creation-site-internet/">création de site internet</a>.</p>
+""",
+    },
+    "prix-maintenance-site-internet": {
+        "date": "2026-11-22",
+        "title": "Combien coûte la maintenance d'un site ? · Laura Bojon",
+        "h1": "Combien coûte la maintenance d'un site internet ?",
+        "desc": "Mises à jour, sauvegardes, sécurité : ce que couvre la maintenance d'un site ou d'une application, son prix et les risques à s'en passer.",
+        "lead": "Une fois en ligne, un site ou une application continue de demander un peu d'attention. Voici ce que recouvre la maintenance, ce qui fait varier son prix, et ce que l'on risque à s'en passer.",
+        "related": ["prix-site-vitrine", "referencement-local-google", "mentions-obligatoires-site-professionnel"],
+        "body": """
+<h2>Ce que recouvre la maintenance</h2>
+<ul>
+<li><strong>Les mises à jour de sécurité</strong> : les outils et les bibliothèques sur lesquels repose le site sont régulièrement corrigés. Les appliquer ferme les failles connues.</li>
+<li><strong>Les sauvegardes</strong> : en cas de problème, on revient à une version qui fonctionne, sans tout refaire.</li>
+<li><strong>La surveillance</strong> : vérifier que le site est en ligne, qu'il reste rapide et que les messages du formulaire de contact arrivent bien.</li>
+<li><strong>Les petites modifications</strong> : un tarif, un horaire, une photo ou un texte à mettre à jour.</li>
+<li><strong>Le suivi des échéances</strong> : nom de domaine, hébergement, comptes développeur. Une échéance oubliée peut suffire à mettre un site hors ligne.</li>
+</ul>
+
+<h2>Ce qui fait varier le prix</h2>
+<ul>
+<li><strong>Le type de site</strong> : un site statique, sans base de données ni extensions, demande beaucoup moins d'interventions qu'un site WordPress chargé d'extensions ou qu'une boutique en ligne.</li>
+<li><strong>Les services connectés</strong> : paiement, prise de rendez-vous, envoi d'e-mails… Chaque service extérieur évolue et doit être suivi.</li>
+<li><strong>Le temps de modification inclus</strong> : quelques retouches par mois, ou de vraies évolutions régulières.</li>
+<li><strong>Le délai d'intervention</strong> : une réponse garantie dans la journée ne coûte pas le même prix qu'une intervention dans la semaine.</li>
+<li><strong>Le support</strong> : une application publiée sur les stores doit suivre les nouvelles versions d'iOS et d'Android, en plus de son serveur.</li>
+</ul>
+
+<h2>Ce que l'on risque sans maintenance</h2>
+<ul>
+<li><strong>Le piratage</strong> : la plupart des failles des sites WordPress se trouvent dans des extensions ou des thèmes qui n'ont pas été mis à jour.</li>
+<li><strong>Un formulaire en panne</strong>, sans que personne ne s'en rende compte : ce sont autant de demandes de clients perdues.</li>
+<li><strong>Un nom de domaine expiré</strong> : le site et les adresses e-mail cessent de fonctionner, et le nom peut finir par être racheté par quelqu'un d'autre.</li>
+<li><strong>Une application qui n'est plus proposée</strong> : Google Play exige chaque année de cibler une version récente d'Android, sans quoi l'application n'est plus proposée aux nouveaux utilisateurs des téléphones récents. Apple impose aussi des outils récents pour publier une mise à jour.</li>
+</ul>
+
+<h2>Un site bien conçu coûte moins cher à maintenir</h2>
+<p>La maintenance se prépare dès la création. Quand le projet le permet, je réalise des sites statiques : sans base de données ni extensions à mettre à jour, ils offrent moins de failles possibles et demandent moins d'interventions. C'est le cas du <a href="/projets/freyage/">site de FreyAge</a>, dont les tarifs se modifient en un seul endroit.</p>
+
+<h2>Mes tarifs</h2>
+<p>Chez moi, la maintenance d'un site vitrine démarre à <strong>40 € par mois</strong>. Elle comprend les mises à jour de sécurité, les sauvegardes, des vérifications régulières et les petites modifications, dans la limite du temps inclus. Pour une application ou un site plus complet, le prix dépend du temps nécessaire et figure au devis. La formule est sans engagement : elle se résilie à tout moment avec un mois de préavis. Prix nets : TVA non applicable, article 293 B du CGI.</p>
+<p>Votre site n'a pas été réalisé par moi ? Je peux aussi en reprendre la maintenance, après un premier état des lieux. <a href="/services/maintenance/">Découvrez l'offre de maintenance.</a></p>
+""",
+    },
+    "referencement-local-google": {
+        "date": "2026-11-22",
+        "title": "Référencement local : être trouvé sur Google · Laura Bojon",
+        "h1": "Référencement local : être trouvé sur Google près de chez vous",
+        "desc": "Fiche Google, avis, pages locales, données structurées : les bases du référencement local pour un artisan, un commerce ou un indépendant.",
+        "lead": "Quand quelqu'un cherche « maquilleuse Mérignac » ou « plombier Bordeaux », Google affiche d'abord une carte et une poignée d'établissements. Voici comment y apparaître, et comment votre site peut vous y aider.",
+        "related": ["prix-site-vitrine", "mentions-obligatoires-site-professionnel", "prix-maintenance-site-internet"],
+        "body": """
+<h2>Comment Google choisit les résultats locaux</h2>
+<p>Google explique s'appuyer sur trois critères :</p>
+<ul>
+<li><strong>La pertinence</strong> : votre activité correspond-elle à ce que la personne cherche ?</li>
+<li><strong>La distance</strong> : êtes-vous près de la personne, ou du lieu indiqué dans sa recherche ?</li>
+<li><strong>La notoriété</strong> : êtes-vous connu, cité, recommandé ? Les avis et les liens vers votre site comptent.</li>
+</ul>
+<p>La distance ne dépend pas de vous. Le reste, si.</p>
+
+<h2>1. Une fiche d'établissement Google complète</h2>
+<p>Elle est gratuite, et c'est souvent elle qui compte le plus. Sur votre fiche :</p>
+<ul>
+<li>choisissez la <strong>catégorie principale</strong> la plus précise possible, puis quelques catégories secondaires ;</li>
+<li>renseignez vos <strong>horaires</strong>, votre <strong>téléphone</strong>, votre <strong>site</strong> et vos <strong>services</strong> ;</li>
+<li>si vous vous déplacez chez vos clients, indiquez votre <strong>zone d'intervention</strong> : vous pouvez alors masquer votre adresse ;</li>
+<li>ajoutez des <strong>photos</strong> récentes de votre travail, de votre local ou de votre équipe ;</li>
+<li>publiez de temps en temps une actualité ou une offre.</li>
+</ul>
+
+<h2>2. Des avis, et des réponses</h2>
+<p>Les avis rassurent vos futurs clients et comptent pour Google. Demandez-les simplement, au bon moment, par exemple avec un lien direct envoyé après une prestation. Répondez à chacun, y compris aux avis négatifs, avec calme : vos réponses sont lues autant que les avis eux-mêmes. N'achetez jamais d'avis : c'est interdit, et Google supprime ceux qu'il juge faux.</p>
+
+<h2>3. Les mêmes coordonnées partout</h2>
+<p>Votre nom, votre adresse et votre téléphone doivent être écrits de la même façon sur votre site, votre fiche Google, vos réseaux sociaux et les annuaires. Des informations contradictoires sèment le doute, chez Google comme chez vos clients.</p>
+
+<h2>4. Un site qui parle de votre ville et de vos services</h2>
+<ul>
+<li><strong>Une page par service important</strong>, avec un titre clair : « Soins du visage à Bruges » est mieux compris que « Nos prestations ».</li>
+<li><strong>Votre ville et votre zone</strong> dans les titres, les textes et le pied de page, sans en abuser.</li>
+<li><strong>Pas de pages copiées-collées</strong> où seul le nom de la ville change : Google les considère comme de faible qualité. Une page locale doit apporter un vrai contenu.</li>
+<li><strong>Des données structurées</strong> : un code invisible pour les visiteurs, qui indique à Google votre activité, votre adresse, vos horaires et vos tarifs.</li>
+<li><strong>Un site rapide et lisible sur téléphone</strong> : une recherche locale se fait souvent dans la rue, depuis un mobile.</li>
+</ul>
+
+<h2>5. Des articles qui répondent aux questions de vos clients</h2>
+<p>Une rubrique de conseils vous fait apparaître sur des recherches plus précises, et montre votre savoir-faire. Partez des questions que vos clients vous posent le plus souvent : chacune peut devenir un article.</p>
+
+<h2>6. Suivre ses résultats</h2>
+<p>La <strong>Google Search Console</strong>, gratuite, montre les recherches qui mènent à votre site et signale les pages qui posent problème. Les statistiques de votre fiche Google indiquent combien de personnes vous ont appelé ou ont demandé l'itinéraire.</p>
+
+<h2>Un exemple : FreyAge</h2>
+<p>Pour le <a href="/projets/freyage/">site de FreyAge</a>, une activité de maquillage et de soins du visage près de Bordeaux, j'ai appliqué ces principes : des pages dédiées aux soins du visage à Bruges, au plasma froid et au maquillage pour toutes les carnations, des données structurées générées à partir des tarifs, une rubrique de conseils, un lien vers les avis Google et un suivi dans la Search Console.</p>
+<p>Tous les sites que je réalise intègrent les bases du référencement dès le départ. <a href="/services/creation-site-internet/">Découvrez l'offre de création de site internet.</a></p>
+""",
+    },
     "prix-site-vitrine": {
+        "modified": "2026-11-22",
+        "related": ["referencement-local-google", "prix-maintenance-site-internet", "mentions-obligatoires-site-professionnel"],
         "title": "Combien coûte un site vitrine en 2026 ? · Laura Bojon",
         "h1": "Combien coûte un site vitrine en 2026 ?",
         "desc": "Prix d'un site vitrine : ce qui fait varier le budget, les coûts à prévoir chaque année et les tarifs d'une développeuse freelance à Bordeaux.",
@@ -411,14 +560,14 @@ ARTICLES = {
 <li><strong>Le design</strong> : un design sur mesure prend plus de temps qu'un modèle adapté, mais il vous distingue.</li>
 <li><strong>Les fonctionnalités</strong> : prise de rendez-vous, paiement en ligne, cartes cadeaux, blog ou version anglaise ajoutent du développement.</li>
 <li><strong>Les contenus</strong> : des textes et des photos prêts à l'emploi font gagner du temps ; leur rédaction ou leur retouche en demande.</li>
-<li><strong>Le référencement</strong> : au-delà des bases, travailler des pages ciblées sur votre ville ou vos services est un vrai chantier.</li>
+<li><strong>Le référencement</strong> : au-delà des bases, travailler des pages ciblées sur votre ville ou vos services est un vrai chantier. <a href="/articles/referencement-local-google/">Les bases du référencement local.</a></li>
 </ul>
 
 <h2>Les coûts à prévoir chaque année</h2>
 <ul>
 <li><strong>Le nom de domaine</strong> : quelques euros par an pour un .fr, à renouveler.</li>
 <li><strong>L'hébergement</strong> : gratuit pour un site statique bien conçu, quelques euros par mois pour un site plus lourd.</li>
-<li><strong>La maintenance</strong> : facultative, elle couvre les mises à jour, les sauvegardes et les petites retouches.</li>
+<li><strong>La maintenance</strong> : facultative, elle couvre les mises à jour, les sauvegardes et les petites retouches. <a href="/articles/prix-maintenance-site-internet/">Ce qu'elle coûte.</a></li>
 <li><strong>L'adresse e-mail professionnelle</strong> : souvent incluse avec le nom de domaine.</li>
 </ul>
 
@@ -437,6 +586,7 @@ ARTICLES = {
 """,
     },
     "mentions-obligatoires-site-professionnel": {
+        "related": ["prix-site-vitrine", "referencement-local-google", "prix-maintenance-site-internet"],
         "title": "Les mentions obligatoires d'un site pro · Laura Bojon",
         "h1": "Les mentions obligatoires d'un site professionnel",
         "desc": "Mentions légales, RGPD, cookies, CGV, médiateur : la liste des informations obligatoires sur le site d'une entreprise ou d'un indépendant en France.",
@@ -487,6 +637,7 @@ ARTICLES = {
 """,
     },
     "react-native-ios-android": {
+        "related": ["prix-application-mobile", "cahier-des-charges-site-application", "prix-maintenance-site-internet"],
         "title": "React Native : une appli pour iOS et Android · Laura Bojon",
         "h1": "React Native : une seule application pour iOS et Android",
         "desc": "Comment React Native permet de développer une seule application pour iOS et Android, ses avantages, ses limites et quand le choisir.",
@@ -523,6 +674,8 @@ ARTICLES = {
 """,
     },
     "prix-application-mobile": {
+        "modified": "2026-11-22",
+        "related": ["cahier-des-charges-site-application", "react-native-ios-android", "prix-maintenance-site-internet"],
         "title": "Combien coûte une application mobile ? · Laura Bojon",
         "h1": "Combien coûte une application mobile ?",
         "desc": "Prix d'une application mobile iOS et Android : ce qui fait varier le budget, les frais à prévoir après la sortie et comment commencer petit.",
@@ -546,7 +699,7 @@ ARTICLES = {
 <li><strong>Les comptes développeur</strong> : 99 $ par an chez Apple, 25 $ une seule fois chez Google, à votre nom.</li>
 <li><strong>Le serveur ou les services en ligne</strong> : souvent quelques euros par mois au départ, plus à mesure que le nombre d'utilisateurs grandit.</li>
 <li><strong>Les commissions</strong> : les stores prélèvent une part sur les achats intégrés et les abonnements, et les prestataires de paiement prennent des frais sur chaque transaction.</li>
-<li><strong>La maintenance</strong> : chaque nouvelle version d'iOS et d'Android peut demander des ajustements, et les bibliothèques utilisées doivent rester à jour.</li>
+<li><strong>La maintenance</strong> : chaque nouvelle version d'iOS et d'Android peut demander des ajustements, et les bibliothèques utilisées doivent rester à jour. <a href="/articles/prix-maintenance-site-internet/">Ce que coûte la maintenance.</a></li>
 </ul>
 
 <h2>Commencer petit : la première version</h2>
@@ -563,10 +716,22 @@ ARTICLES = {
 <li>Repérez deux ou trois applications dont vous aimez le fonctionnement.</li>
 <li>Prévoyez le budget des premiers mois après la sortie, pas seulement celui du développement.</li>
 </ul>
+<p>Ces éléments forment la base de votre cahier des charges : <a href="/articles/cahier-des-charges-site-application/">voici comment le rédiger</a>.</p>
 <p>Vous avez une idée d'application ? <a href="/services/application-mobile/">Découvrez l'offre de développement d'application mobile</a> ou demandez-moi un devis gratuit.</p>
 """,
     },
 }
+
+
+# Du plus récent au plus ancien (à date égale, l'ordre du dictionnaire est conservé)
+ORDER = sorted(ARTICLES, key=lambda s: ARTICLES[s].get("date", DATE_ISO), reverse=True)
+for _s, _a in ARTICLES.items():
+    assert all(r in ARTICLES and r != _s for r in _a.get("related", [])), _s
+
+
+def typo(html):
+    """Espaces insécables avant : ; ? ! » et après «, pour qu'aucun signe ne se retrouve seul en début de ligne."""
+    return re.sub(r" ([:;?!»])", " \\1", html).replace("« ", "« ")
 
 
 def words(html):
@@ -576,9 +741,10 @@ def words(html):
 def article_page(slug, a, others):
     path = f"/articles/{slug}/"
     minutes = max(2, round(words(a["body"] + a["lead"]) / 200))
+    iso = a.get("date", DATE_ISO)
     ld_c, crumb = crumbs([("Accueil", "/"), ("Articles", "/articles/"), (a["h1"], path)])
     post = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["desc"],
-            "datePublished": DATE_ISO, "dateModified": DATE_ISO, "inLanguage": "fr-FR", "mainEntityOfPage": f"{BASE}{path}",
+            "datePublished": iso, "dateModified": a.get("modified", iso), "inLanguage": "fr-FR", "mainEntityOfPage": f"{BASE}{path}",
             "image": f"{BASE}/assets/partage.jpg",
             "author": {"@type": "Person", "name": "Laura Bojon", "url": f"{BASE}/"},
             "publisher": {"@id": f"{BASE}/#activite"}}
@@ -590,11 +756,11 @@ def article_page(slug, a, others):
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Article</p>
-        <h1>{a['h1']}</h1>
-        <p class="article-meta">Publié le <time datetime="{DATE_ISO}">{DATE_FR}</time> · {minutes} min de lecture · Laura Bojon</p>
-        <p class="lead">{a['lead']}</p>
+        <h1>{typo(a['h1'])}</h1>
+        <p class="article-meta">Publié le <time datetime="{iso}">{date_fr(iso)}</time> · {minutes} min de lecture · Laura Bojon</p>
+        <p class="lead">{typo(a['lead'])}</p>
       </header>
-      <div class="prose">{a['body']}</div>
+      <div class="prose">{typo(a['body'])}</div>
 {CTA.format(titre="Un projet en tête ?", texte="Site, application mobile ou outil sur mesure, le premier échange est gratuit et sans engagement.")}
     </div>
   </article>
@@ -614,11 +780,12 @@ def article_page(slug, a, others):
 
 def article_card(slug, a, tag):
     minutes = max(2, round(words(a["body"] + a["lead"]) / 200))
+    iso = a.get("date", DATE_ISO)
     return f"""
         <a class="article-card" href="/articles/{slug}/">
-          <p class="article-meta"><time datetime="{DATE_ISO}">{DATE_FR}</time> · {minutes} min</p>
-          <{tag}>{a['h1']}</{tag}>
-          <p>{a['lead']}</p>
+          <p class="article-meta"><time datetime="{iso}">{date_fr(iso)}</time> · {minutes} min</p>
+          <{tag}>{typo(a['h1'])}</{tag}>
+          <p>{typo(a['lead'])}</p>
           <span class="text-link">Lire l'article →</span>
         </a>"""
 
@@ -626,9 +793,9 @@ def article_card(slug, a, tag):
 def articles_index():
     path = "/articles/"
     ld_c, crumb = crumbs([("Accueil", "/"), ("Articles", path)])
-    cards = "".join(article_card(s, a, "h2") for s, a in ARTICLES.items())
+    cards = "".join(article_card(s, ARTICLES[s], "h2") for s in ORDER)
     return head("Articles sur le web et le mobile · Laura Bojon",
-                "Conseils pour votre site internet ou votre application mobile : prix, obligations légales, choix techniques. Par Laura Bojon, développeuse à Bordeaux.",
+                "Conseils pour votre site ou votre application : prix, cahier des charges, référencement, obligations légales. Par Laura Bojon, développeuse à Bordeaux.",
                 path, "/assets/partage.jpg", "website", [ld_c]) + f"""
 {crumb}
 
@@ -637,9 +804,9 @@ def articles_index():
       <div class="section-head">
         <p class="eyebrow">Articles</p>
         <h1>Conseils pour votre projet web ou mobile</h1>
-        <p class="section-intro">Prix, obligations légales, choix techniques : des repères concrets pour préparer votre site ou votre application.</p>
+        <p class="section-intro">Prix, cahier des charges, référencement, obligations légales : des repères concrets pour préparer votre site ou votre application.</p>
       </div>
-      <div class="article-list">{cards}
+      <div class="article-list is-index">{cards}
       </div>
     </div>
   </section>
@@ -657,4 +824,5 @@ for slug, s in SERVICES.items():
     write(f"services/{slug}", service_page(slug, s))
 write("articles", articles_index())
 for slug, a in ARTICLES.items():
-    write(f"articles/{slug}", article_page(slug, a, [x for x in ARTICLES if x != slug]))
+    # « À lire aussi » : les articles choisis dans "related", sinon les trois plus récents
+    write(f"articles/{slug}", article_page(slug, a, a.get("related") or [x for x in ORDER if x != slug][:3]))

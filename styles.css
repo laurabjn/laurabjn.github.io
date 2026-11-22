@@ -894,7 +894,11 @@ h3 {
 
 .article-list { display: grid; gap: 20px; }
 @media (min-width: 900px) {
-  .article-list { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .article-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Page Articles : le plus récent en grand, sur toute la largeur */
+  .article-list.is-index > :first-child { grid-column: 1 / -1; padding: 36px 40px; }
+  .article-list.is-index > :first-child h2 { font-size: 2rem; }
+  .article-list.is-index > :first-child > p:not(.article-meta) { max-width: 46rem; }
 }
 .article-card {
   display: grid;
