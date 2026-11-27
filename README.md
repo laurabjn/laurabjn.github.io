@@ -7,6 +7,7 @@ index.html               page d'accueil (toutes les sections)
 mentions-legales.html    mentions légales et RGPD
 conditions-generales.html conditions générales de prestation (devis, paiement, rétractation…)
 404.html                 page affichée pour une adresse inexistante
+maintenance.html         page « site en maintenance » (activer : python outils/maintenance.py on)
 projets/<nom>/          pages détaillées des projets (Klotho, Wim, FreyAge)
 services/<nom>/         pages service (site internet, application mobile, application web)
 articles/               articles de conseil (prix, maintenance, cahier des charges, référencement local, obligations légales, React Native)

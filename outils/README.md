@@ -30,6 +30,14 @@ Ces scripts attendent les dossiers d'images d'origine en arguments (voir leurs p
 
 Exemple : `node verifications/check.mjs "C:/Program Files/Google/Chrome/Application/chrome.exe" "https://laurabojon.fr/" dossier-captures`
 
+## `maintenance.py` : mettre le site en maintenance
+
+- `python outils/maintenance.py on` : toutes les pages renvoient vers `maintenance.html` (sauf les mentions légales et les conditions générales).
+- `python outils/maintenance.py off` : le site redevient normal.
+- `python outils/maintenance.py etat` : indique si la maintenance est active.
+
+Le script modifie seulement les fichiers : publiez ensuite (commit + push), comme pour toute modification. GitHub Pages ne permet pas de signaler à Google une indisponibilité temporaire : gardez la maintenance courte (quelques heures). Le texte de la page se modifie directement dans `maintenance.html`. Si une page est régénérée pendant la maintenance, relancez `on`.
+
 ## `sauvegarder-github.ps1` : sauvegarde de tous les dépôts GitHub
 
 Chaque dimanche à 20 h (ou au démarrage suivant si l'ordinateur était éteint), la tâche planifiée « Sauvegarde GitHub (laurabjn) » :

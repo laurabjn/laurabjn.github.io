@@ -1079,6 +1079,25 @@ h3 {
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- Page « site en maintenance » (maintenance.html) ---------- */
+
+.page-maintenance { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.maintenance { flex: 1; display: grid; align-content: center; }
+.maintenance h1 em { color: var(--band-accent); }
+.maintenance .contact-direct {
+  margin-top: 0;
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--band-line);
+  border-radius: var(--radius);
+  background: var(--band-panel);
+}
+@media (min-width: 900px) {
+  .maintenance .contact-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 480px) {
+  .maintenance .cta-actions { justify-self: stretch; }
+}
+
 /* ---------- Pied de page ---------- */
 
 .site-footer {
