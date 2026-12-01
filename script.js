@@ -218,4 +218,47 @@
       setStatus(`Votre messagerie devrait s'ouvrir avec le message prérempli. Si rien ne s'ouvre, écrivez-moi directement à ${email}.`);
     });
   }
+
+  /* ---------- Réservation d'un appel dans une fenêtre (Cal.com) ---------- */
+  // Les liens « Réserver un appel » ouvrent le calendrier Cal.com par-dessus la page.
+  // Rien n'est chargé depuis Cal.com avant le premier clic. Sans JavaScript, avec un
+  // clic du milieu ou Ctrl+clic, ou si Cal.com ne répond pas, le lien ouvre la page Cal.com.
+  const CAL_SCRIPT = 'https://app.cal.com/embed/embed.js';
+  const CAL_NS = 'appel';
+  const calLinks = document.querySelectorAll('a[href^="https://cal.com/laurabojon/"]');
+  let calLoaded = false;
+
+  const loadCal = (fallbackUrl) => {
+    if (calLoaded) return;
+    calLoaded = true;
+    // Chargeur officiel de Cal.com : les commandes sont mises en file d'attente
+    // jusqu'à ce que son script soit arrivé.
+    (function (C, A, L) { const p = function (a, ar) { a.q.push(ar); }; const d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, CAL_SCRIPT, 'init');
+    const script = document.querySelector(`script[src="${CAL_SCRIPT}"]`);
+    if (script) {
+      script.addEventListener('error', () => {
+        calLoaded = false;
+        window.location.href = fallbackUrl;
+      });
+    }
+    window.Cal('init', CAL_NS, { origin: 'https://app.cal.com' });
+    window.Cal.ns[CAL_NS]('ui', {
+      theme: 'light',
+      cssVarsPerTheme: { light: { 'cal-brand': '#634F63' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+  };
+
+  calLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      loadCal(link.href);
+      window.Cal.ns[CAL_NS]('modal', {
+        calLink: new URL(link.href).pathname.slice(1),
+        config: { layout: 'month_view', theme: 'light' },
+      });
+    });
+  });
 })();

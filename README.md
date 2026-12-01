@@ -12,7 +12,7 @@ projets/<nom>/          pages détaillées des projets (Klotho, Wim, FreyAge)
 services/<nom>/         pages service (site internet, application mobile, application web)
 articles/               articles de conseil (prix, maintenance, cahier des charges, référencement local, obligations légales, React Native)
 styles.css               styles ; polices puis couleurs du logo tout en haut
-script.js                menu mobile, copie de l'e-mail, formulaire, captcha, bouton « haut de page »
+script.js                menu mobile, copie de l'e-mail, formulaire, captcha, fenêtre de réservation Cal.com, bouton « haut de page »
 assets/fonts/            polices hébergées avec le site
 assets/hero-projets.webp captures des trois projets en haut de page
 assets/projets/          images des cartes projets
